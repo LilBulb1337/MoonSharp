@@ -1,19 +1,22 @@
 project:
   name: 'lib'
 
+language: 'dotnet'
+layer: library
+
 fileGroups:
   source:
-    - './Class1.cs'
+    - './**/*.cs'
   binaries:
-    - './bin/Debug/net10.0/lib.dll'
+    - './bin/Debug/**/*.dll'
 
 tasks:
   build:
-    command: 'dotnet build'
-    # extends: 'build-dotnet'
+    extends: 'dotnet-build'
     inputs:
       - '@files(source)'
     outputs:
       - '@files(binaries)'
     options:
       cache: true
+      mergeArgs: append

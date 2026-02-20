@@ -1,6 +1,9 @@
 project:
   name: 'console'
 
+language: 'dotnet'
+layer: application
+
 dependsOn:
   - 'lib'
 
@@ -13,10 +16,13 @@ fileGroups:
 
 tasks:
   build:
-    command: 'dotnet build'
+    extends: 'dotnet-build'
     deps:
       - '^:build'
     inputs:
       - '@files(source)'
     outputs:
       - '@files(binaries)'
+    options:
+      cache: true
+      mergeArgs: append
