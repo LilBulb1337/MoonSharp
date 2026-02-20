@@ -1,0 +1,19 @@
+project:
+  name: 'lib'
+
+fileGroups:
+  source:
+    - './Class1.cs'
+  binaries:
+    - './bin/Debug/net10.0/lib.dll'
+
+tasks:
+  build:
+    command: 'dotnet build'
+    # extends: 'build-dotnet'
+    inputs:
+      - '@files(source)'
+    outputs:
+      - '@files(binaries)'
+    options:
+      cache: true

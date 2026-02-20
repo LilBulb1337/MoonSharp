@@ -1,0 +1,22 @@
+project:
+  name: 'console'
+
+dependsOn:
+  - 'lib'
+
+fileGroups:
+  source:
+    - './**/*.cs'
+  binaries:
+    - './bin/Debug/**/*.exe'
+    - './bin/Debug/**/*.dll'
+
+tasks:
+  build:
+    command: 'dotnet build'
+    deps:
+      - '^:build'
+    inputs:
+      - '@files(source)'
+    outputs:
+      - '@files(binaries)'
